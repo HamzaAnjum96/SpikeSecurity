@@ -98,8 +98,12 @@ dock: false
         <p><a class="link" href="mailto:{{ site.careersEmail }}">{{ site.careersEmail }}</a> for jobs</p>
       </div>
       <div class="ci-block">
+        <h2 class="foot-h">For supplier checks</h2>
+        <p><a class="link" href="{{ site.profilePdf }}" type="application/pdf">Our company profile</a> (PDF, 2 pages): services, standards, vetting and company details.</p>
+      </div>
+      <div class="ci-block">
         <h2 class="foot-h">Office</h2>
-        <address>{{ site.office.street }}<br>{{ site.office.area }}<br>{{ site.office.city }} {{ site.office.postcode }}</address>
+        <address>{{ site.office.street }}<br>{{ site.office.area }}<br>{{ site.office.city }} {{ site.office.postcode | postcode | safe }}</address>
         <p class="muted">{{ site.office.hours }}</p>
       </div>
       {{ map(site, "office", "Map showing our office on Cheetham Hill Road, Manchester") }}

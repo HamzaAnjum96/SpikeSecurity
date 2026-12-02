@@ -8,7 +8,7 @@ permalink: /privacy.html
 <section class="sec sec--flush">
   <div class="wrap prose">
     <h2>Who we are</h2>
-    <p>{{ site.legalName }} (company number <span class="data" translate="no">{{ site.companyNumber }}</span>), registered office {{ site.registeredOffice }}, is the controller responsible for your personal data. For any data protection question, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+    <p>{{ site.legalName }} (company number <span class="data" translate="no">{{ site.companyNumber }}</span>), registered office {{ site.registeredOffice | postcode | safe }}, is the controller responsible for your personal data. For any data protection question, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
 
     <h2>What we collect</h2>
     <p>We collect only what we need to run the business. Depending on how you deal with us, that may include:</p>

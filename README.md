@@ -25,6 +25,10 @@ Everything here is built from the same data as the pages, so it never disagrees 
 - **robots.txt** welcomes search engines and AI crawlers by name. **sitemap.xml** lists every page with the date of its last change in git (the deploy fetches full history for this).
 - Also: `/site.webmanifest` (name and icons for a phone's home screen) and `/.well-known/security.txt` (who to tell about a security problem with the site; renew `Expires` before November 2027).
 
+## Company profile
+
+`src/assets/docs/spike-security-company-profile.pdf` is a two-page A4 profile for procurement teams: services, standards and vetting, how every booking works, areas and company details. It is drawn from the same data as the site, and linked from the About and Contact pages. After changing facts, services or areas, run `npm run profile` (needs Playwright, like the link previews).
+
 ## Link previews
 
 Each main page has its own 1200 × 630 card for WhatsApp, iMessage, LinkedIn, Facebook, Slack and X, in `src/assets/og/`. Other pages use the home card. The cards are drawn from the built pages' headlines, so after changing a headline run:

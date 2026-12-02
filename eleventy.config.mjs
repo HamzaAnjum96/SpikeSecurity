@@ -29,6 +29,8 @@ export default function (eleventyConfig) {
   const wrap = (m) => `<span class="data">${m}</span>`;
   eleventyConfig.addFilter("mono", (v) => esc(v).replace(/\b\d{1,2}:\d{2}\b|\b\d+(?:\.\d+)?\b/g, wrap));
   eleventyConfig.addFilter("monotimes", (v) => esc(v).replace(/\b\d{1,2}:\d{2}\b/g, wrap));
+  // a UK postcode never splits across two lines ("M8" at the end of one, "0SX" on the next). Output is HTML.
+  eleventyConfig.addFilter("postcode", (v) => esc(v).replace(/\b([A-Z]{1,2}\d[A-Z\d]?) (\d[A-Z]{2})\b/g, "$1&nbsp;$2"));
   eleventyConfig.addGlobalData("layout", "base.njk");
   // a page's date is its last real change in git, so the sitemap's <lastmod> means something
   eleventyConfig.addGlobalData("date", "git Last Modified");

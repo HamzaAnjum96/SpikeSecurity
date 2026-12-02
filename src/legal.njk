@@ -8,7 +8,7 @@ permalink: /legal.html
 <section class="sec sec--flush">
   <div class="wrap prose">
     <h2>Company information</h2>
-    <p>This website is operated by <strong>{{ site.legalName }}</strong>, a company registered in England and Wales, company number <span class="data" translate="no">{{ site.companyNumber }}</span>. Registered office: {{ site.registeredOffice }}, United Kingdom. Principal operating address: {{ site.office.street }}, {{ site.office.area }}, {{ site.office.city }} {{ site.office.postcode }}.</p>
+    <p>This website is operated by <strong>{{ site.legalName }}</strong>, a company registered in England and Wales, company number <span class="data" translate="no">{{ site.companyNumber }}</span>. Registered office: {{ site.registeredOffice | postcode | safe }}, United Kingdom. Principal operating address: {{ site.office.street }}, {{ site.office.area }}, {{ site.office.city }} {{ site.office.postcode | postcode | safe }}.</p>
     <p>For all correspondence, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a class="data nb" translate="no" href="{{ site.phoneHref }}">{{ site.phone }}</a>.</p>
 
     <h2>Licensing and regulation</h2>
