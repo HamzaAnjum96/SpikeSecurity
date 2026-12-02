@@ -5,7 +5,7 @@ description: Door supervisor and event security jobs in Manchester and the North
 permalink: /careers.html
 section: Careers
 ---
-{% from "macros.njk" import pagehead, finale, arrow, phone %}
+{% from "macros.njk" import pagehead, finale, arrow %}
 {% set send = "Send" if site.formEndpoint else "Open in my email app" %}
 {{ pagehead("Good officers get steady shifts.", "Door supervisors and event security officers with an SIA licence: apply from your phone in a few minutes. No&nbsp;CV needed.", '<a class="btn btn--primary btn--lg" href="#apply">Apply</a><a class="btn btn--ghost btn--lg" href="#roles">See open roles</a>') }}
 
@@ -17,7 +17,7 @@ section: Careers
     </div>
     <ul class="roles roles--full">
       {% for r in roles %}
-      <li><a href="#apply" data-role="{{ r.code }}"><span class="role-t">{{ r.title }}</span><span class="role-m">{{ r.place }} · {{ r.pattern }} · {{ r.licence }}</span><span class="role-s">{{ r.summary }}</span><span class="role-go">Apply{{ arrow() }}</span></a></li>
+      <li><a href="#apply" data-role="{{ r.code }}"><span class="role-t">{{ r.title }}</span><span class="role-m"><span>{{ r.place }}</span><span class="sep"> · </span><span>{{ r.pattern }}</span><span class="sep"> · </span><span>{{ r.licence }}</span></span><span class="role-s">{{ r.summary }}</span><span class="role-go">Apply{{ arrow() }}</span></a></li>
       {% endfor %}
     </ul>
     <p class="after-list">Don’t see the right role? Apply anyway and choose “Any role”: we recruit all year round.</p>
@@ -53,11 +53,12 @@ section: Careers
 </section>
 
 <section class="sec" id="apply" aria-labelledby="apply-title">
-  <div class="wrap form-wrap">
+  <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title" id="apply-title">Apply.</h2>
       <p class="sec-lede">{% if site.formEndpoint %}We’ll call you within 2 working days.{% else %}This opens your email app with your answers filled in, ready to send to {{ site.careersEmail }}. Attach a CV if you have one.{% endif %}</p>
     </div>
+    <div class="form-split">
     <form class="form" data-form data-to="{{ site.careersEmail }}" data-subject="Job application" data-endpoint="{{ site.formEndpoint }}" action="mailto:{{ site.careersEmail }}?subject=Job%20application" method="post" enctype="text/plain" novalidate>
       <fieldset>
         <legend>The role</legend>
@@ -104,13 +105,15 @@ section: Careers
           <label for="a-name">Full name</label>
           <input id="a-name" name="Name" autocomplete="name" required>
         </div>
-        <div class="field">
-          <label for="a-phone">Phone</label>
-          <input id="a-phone" class="data" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required data-phone>
-        </div>
-        <div class="field">
-          <label for="a-email">Email <span class="opt">optional</span></label>
-          <input id="a-email" name="Email" type="email" autocomplete="email" spellcheck="false">
+        <div class="field-row">
+          <div class="field">
+            <label for="a-phone">Phone</label>
+            <input id="a-phone" class="data" name="Phone" type="tel" inputmode="tel" autocomplete="tel" required data-phone>
+          </div>
+          <div class="field">
+            <label for="a-email">Email <span class="opt">optional</span></label>
+            <input id="a-email" name="Email" type="email" autocomplete="email" spellcheck="false">
+          </div>
         </div>
         <div class="field">
           <label for="a-msg">Anything else <span class="opt">optional</span></label>
@@ -119,9 +122,25 @@ section: Careers
       </fieldset>
       <div class="form-actions">
         <button class="btn btn--primary btn--lg" type="submit">{{ send }}</button>
-        <p class="form-note">Questions first? Call {{ phone(site) }} or email <a class="link" href="mailto:{{ site.careersEmail }}">{{ site.careersEmail }}</a>.</p>
       </div>
       {% include "form-status.njk" %}
     </form>
+    <div class="contact-info">
+      <div class="ci-block">
+        <h3 class="foot-h">For vetting, you will need</h3>
+        <ul class="ready">
+          <li>Your SIA licence</li>
+          <li>Proof of your identity and your right to work in the UK</li>
+          <li>Five years of employment and education history, with any gaps explained</li>
+        </ul>
+        <p class="muted">We also check your criminal record and credit history, to <a class="link" href="/how-we-work">BS&nbsp;7858</a>. We help with every step.</p>
+      </div>
+      <div class="ci-block">
+        <h3 class="foot-h">Questions first?</h3>
+        <a class="ci-tel" translate="no" href="{{ site.phoneHref }}">{{ site.phone }}</a>
+        <p>Answered 24 hours, every day. Or email <a class="link" href="mailto:{{ site.careersEmail }}">{{ site.careersEmail }}</a>.</p>
+      </div>
+    </div>
+    </div>
   </div>
 </section>

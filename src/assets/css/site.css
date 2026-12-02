@@ -85,7 +85,7 @@ h1, h2, h3 { text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 /* Reflow safety at large text sizes (WCAG 1.4.4, 1.4.10): one-column grids may never grow past the
    viewport. Declared early so the multi-column layouts below still override it. */
-.cover-grid, .record, .area, .contact, .careers, .split, .inc-grid, .sec-head, .page-head-grid, .finale, .finale-row,
+.cover-grid, .record, .area, .contact, .form-split, .careers, .split, .inc-grid, .sec-head, .page-head-grid, .finale, .finale-row,
 .sitemap-grid, .steps, .line-list, .inc, .form, .form fieldset, .field, .field-row, .facts-list > div, .map, .doc-fig, .contact-info, .ci-block, .duo { grid-template-columns: minmax(0, 1fr); }
 .sec-lede, .page-lede, .form-intro, .form-note, .split-body p, .facts li, .role-m, .role-s { overflow-wrap: anywhere; }
 ::selection { background: var(--orange); color: var(--obsidian); }
@@ -578,17 +578,25 @@ html:not(.js) .js-only { display: none !important; }
 .roles a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: center; padding: var(--s5) 0; color: var(--bone); text-decoration: none; }
 .role-t { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 700; font-stretch: var(--semi); line-height: 1.2; }
 .role-m, .role-s { grid-column: 1; font-size: 0.9375rem; color: var(--ash); }
-.role-s { color: var(--bone); max-width: 56ch; }
+.role-s { color: var(--bone); max-width: 72ch; text-wrap: pretty; }
+/* the facts under a role: one line on wide screens, one fact per line on phones, never split mid-fact */
+.role-m > span:not(.sep) { white-space: nowrap; }
+@media (max-width: 639px) {
+  .role-m > span:not(.sep) { display: block; white-space: normal; }
+  .role-m .sep { display: none; }
+}
 .role-go { grid-row: 1 / span 3; grid-column: 2; display: flex; align-items: center; gap: var(--s2); font-size: 0.9375rem; font-weight: 600; }
 .role-go .arrow { width: 18px; height: 18px; transition: transform var(--mid) var(--ease), color var(--fast) var(--ease); }
 .roles a:hover .role-go .arrow { color: var(--orange); transform: translateX(3px); }
 .after-list { margin-top: var(--s5); color: var(--ash); }
 
 /* ── Forms ────────────────────────────────────────────────── */
-.contact { display: grid; gap: var(--s8); align-items: start; }
+.contact, .form-split { display: grid; gap: var(--s8); align-items: start; }
 @media (min-width: 1000px) {
-  .contact { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s6); }
-  .contact-form { grid-column: 1 / span 7; }
+  .contact, .form-split { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s6); }
+  .contact-form, .form-split > .form { grid-column: 1 / span 7; }
+  /* beside a form, the first hairline lines up with the form's, which runs through the middle of its legend */
+  .form-split > .contact-info { margin-top: calc(1.125rem * 1.7 / 2); }
   .contact-info { grid-column: 9 / span 4; position: sticky; top: calc(var(--bar-h) + 24px); }
 }
 .form-intro { margin: var(--s3) 0 var(--s6); color: var(--ash); max-width: 56ch; }
@@ -596,7 +604,7 @@ html:not(.js) .js-only { display: none !important; }
 .form { display: grid; gap: var(--s6); }
 .form fieldset { border: 0; padding: 0; min-width: 0; display: grid; gap: var(--s5); }
 .form > fieldset { border-top: 1px solid var(--line-strong); padding-top: var(--s5); }
-.form legend { padding: 0; margin-bottom: var(--s4); font-size: 1.125rem; font-weight: 700; font-stretch: var(--semi); color: var(--bone); }
+.form legend { padding: 0; margin-bottom: var(--s4); font-size: 1.125rem; line-height: 1.7; font-weight: 700; font-stretch: var(--semi); color: var(--bone); }
 .field { display: grid; gap: var(--s2); min-width: 0; }
 .field--short { max-width: 12rem; }
 .field-row { display: grid; gap: var(--s5); }
@@ -645,6 +653,10 @@ html:not(.js) .js-only { display: none !important; }
 .ci-tel:hover { color: var(--orange); }
 .ci-block p, .ci-block address { color: var(--bone); font-style: normal; line-height: 1.6; }
 .ci-block p.muted { color: var(--ash); }
+/* what an applicant needs for vetting: a short list beside the application form */
+.ready { display: grid; gap: var(--s2); margin-block: var(--s1) var(--s2); }
+.ready li { position: relative; padding-left: var(--s5); color: var(--bone); line-height: 1.55; }
+.ready li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 12px; height: 2px; background: var(--orange); }
 
 /* ── Prose (legal pages) ──────────────────────────────────── */
 .prose { max-width: 72ch; }
