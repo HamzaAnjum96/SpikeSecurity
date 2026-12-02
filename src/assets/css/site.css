@@ -766,14 +766,16 @@ html:not(.js) .js-only { display: none !important; }
   html { scroll-padding-bottom: 88px; }
 }
 
-/* ── Motion: one entrance, nothing else moves on load ─────── */
+/* ── Motion: one entrance, nothing else moves on load ───────
+   Pure CSS, so it runs once from the first paint. (Tied to the script, it re-hid a headline that had
+   already appeared whenever the script arrived late on a slow connection.) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .dl, .js .lede, .js .cover-actions, .js .page-title, .js .page-lede, .js .page-actions { animation: rise 700ms var(--ease) both; }
-  .js .dl:nth-child(1), .js .page-title { animation-delay: 60ms; }
-  .js .dl:nth-child(2) { animation-delay: 130ms; }
-  .js .dl:nth-child(3), .js .page-lede { animation-delay: 200ms; }
-  .js .lede, .js .page-actions { animation-delay: 300ms; }
-  .js .cover-actions { animation-delay: 360ms; }
+  .dl, .lede, .cover-actions, .page-title, .page-lede, .page-actions { animation: rise 700ms var(--ease) both; }
+  .dl:nth-child(1), .page-title { animation-delay: 60ms; }
+  .dl:nth-child(2) { animation-delay: 130ms; }
+  .dl:nth-child(3), .page-lede { animation-delay: 200ms; }
+  .lede, .page-actions { animation-delay: 300ms; }
+  .cover-actions { animation-delay: 360ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
