@@ -123,7 +123,7 @@ section: Careers
       <div class="form-actions">
         <button class="btn btn--primary btn--lg" type="submit">{{ send }}</button>
       </div>
-      {% include "form-status.njk" %}
+      {% set formTo = site.careersEmail %}{% set formSubject = "Job application" %}{% include "form-status.njk" %}
     </form>
     <div class="contact-info">
       <div class="ci-block">

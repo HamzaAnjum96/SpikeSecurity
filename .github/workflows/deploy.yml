@@ -44,6 +44,12 @@ jobs:
       - name: Build with Eleventy
         run: npm run build
 
+      - name: Check the built site
+        # Stops the deploy if a link or anchor leads nowhere, a title, description or share card
+        # is missing or garbled, structured data breaks, a page is missing from the sitemap,
+        # or a page goes over its size budget. Run it locally with `npm run check`.
+        run: npm run check
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

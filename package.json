@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
+    "check": "node scripts/check.mjs",
     "serve": "eleventy --serve",
     "og": "node scripts/og/cards.cjs",
     "profile": "node scripts/profile/build.mjs"

@@ -3,12 +3,12 @@
 <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden>
   <div data-state="handoff">
     <h3 class="form-status-title">Your email app should be open now.</h3>
-    <p>Press send there and it comes straight to us. If nothing opened, copy the message below and email it to <a class="link" data-to-link href="#"></a>, or call <a class="link" href="{{ site.phoneHref }}">{{ site.phone | replace(" ", "&nbsp;") | safe }}</a>.</p>
+    <p>Press send there and it comes straight to us. If nothing opened, copy the message below and email it to <a class="link" data-to-link href="mailto:{{ formTo }}">{{ formTo }}</a>, or call <a class="link" href="{{ site.phoneHref }}">{{ site.phone | replace(" ", "&nbsp;") | safe }}</a>.</p>
     <label class="label" data-copy-label>Your message</label>
     <textarea class="copy-text" rows="9" readonly></textarea>
     <div class="form-status-actions">
       <button type="button" class="btn btn--ghost btn--sm" data-copy>Copy the message</button>
-      <a class="btn btn--ghost btn--sm" data-reopen href="#">Open my email app again</a>
+      <a class="btn btn--ghost btn--sm" data-reopen href="mailto:{{ formTo }}?subject={{ formSubject | urlencode }}">Open my email app again</a>
     </div>
   </div>
   <div data-state="sent" hidden>

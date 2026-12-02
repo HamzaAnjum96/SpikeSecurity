@@ -11,10 +11,13 @@ The website for Spike Security Limited, www.spikesecurity.co.uk.
 ```
 npm ci
 npm run build    # writes _site/
+npm run check    # release check on _site/ (run after a build)
 npm run serve    # local preview with live reload
 ```
 
-Pushing to `main` builds the site and publishes `_site/` to GitHub Pages (`.github/workflows/deploy.yml`).
+Pushing to `main` builds the site, runs the release check, and publishes `_site/` to GitHub Pages (`.github/workflows/deploy.yml`).
+
+The release check (`scripts/check.mjs`) reads the built site the way a browser, a search engine and an AI tool would, and stops the deploy if any page would go out broken: a link or `#anchor` that leads nowhere, a missing or garbled title, description or share card (an apostrophe escaped twice shows as `&#39;` in search results), structured data that does not parse or points at nothing, a page missing from the sitemap, HTML left in a Markdown copy, a dead link in `llms.txt`, an image with no `alt`, a repeated `id`, an expired `security.txt`, or a page over its size budget (compressed: HTML 40 KB, CSS 30 KB, JS 10 KB, fonts 120 KB, 400 KB in all). Warnings (a title over 60 characters, a heading that skips a level) are printed but do not stop it.
 
 ## Search engines and AI assistants
 
