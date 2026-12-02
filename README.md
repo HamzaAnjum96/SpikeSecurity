@@ -17,7 +17,7 @@ npm run serve    # local preview with live reload
 
 Pushing to `main` builds the site, runs the release check, and publishes `_site/` to GitHub Pages (`.github/workflows/deploy.yml`).
 
-The release check (`scripts/check.mjs`) reads the built site the way a browser, a search engine and an AI tool would, and stops the deploy if any page would go out broken: a link or `#anchor` that leads nowhere, a missing or garbled title, description or share card (an apostrophe escaped twice shows as `&#39;` in search results), structured data that does not parse or points at nothing, a page missing from the sitemap, HTML left in a Markdown copy, a dead link in `llms.txt`, an image with no `alt`, a repeated `id`, an expired `security.txt`, or a page over its size budget (compressed: HTML 40 KB, CSS 30 KB, JS 10 KB, fonts 120 KB, 400 KB in all). Warnings (a title over 60 characters, a heading that skips a level) are printed but do not stop it.
+The release check (`scripts/check.mjs`) reads the built site the way a browser, a search engine and an AI tool would, and stops the deploy if any page would go out broken: a link or `#anchor` that leads nowhere, a missing or garbled title, description or share card (an apostrophe escaped twice shows as `&#39;` in search results), structured data that does not parse or points at nothing, a page missing from the sitemap, HTML left in a Markdown copy, a dead link in `llms.txt`, an image with no `alt`, a repeated `id`, a page without the content security policy or loading something it would block, an expired `security.txt`, or a page over its size budget (compressed: HTML 40 KB, CSS 30 KB, JS 10 KB, fonts 120 KB, 400 KB in all). Warnings (a title over 60 characters, a heading that skips a level) are printed but do not stop it.
 
 ## Search engines and AI assistants
 
@@ -51,3 +51,9 @@ It rewrites the cards, `src/_data/og.json` (alt text and a version that changes 
 ## Forms
 
 The quote and application forms open the visitor's email app with the message filled in. To receive them without the email app, set `formEndpoint` in `src/_data/site.json` to a form service URL that accepts a POST; the forms then send directly and show sent or failed states.
+
+## Security
+
+- **Turn on Enforce HTTPS.** In the repository's Settings, Pages, tick "Enforce HTTPS". Until it is ticked, GitHub also answers plain `http://` addresses, so a visitor following an old link sees "Not secure" in the address bar. `site.js` moves them to `https://` as soon as it runs, but only the setting redirects before the page loads.
+- **Content security policy.** Every page carries one in a meta tag (GitHub Pages cannot send security headers): only the site's own files run or load, plus OpenStreetMap tiles once a visitor turns the street map on, and the form service once `formEndpoint` is set (its address is added automatically). To use a script, font, image or service from anywhere else, add its address to the policy in `src/_includes/base.njk` first, or browsers will block it.
+- **`/.well-known/security.txt`** tells researchers how to report a problem. Its `Expires` date (in `src/security-txt.njk`) must be renewed before 1 November 2027; the release check warns 60 days ahead and fails once it has passed.

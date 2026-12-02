@@ -2,6 +2,14 @@
 (function () {
   'use strict';
   var doc = document;
+
+  // GitHub Pages answers plain http:// too unless "Enforce HTTPS" is ticked in the repository's
+  // Pages settings. Until it is, move anyone who arrives over http:// to the secure address.
+  if (location.protocol === 'http:' && /(^|\.)spikesecurity\.co\.uk$/.test(location.hostname)) {
+    location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+    return;
+  }
+
   doc.documentElement.classList.add('js');
 
   function ready(fn) { if (doc.readyState !== 'loading') fn(); else doc.addEventListener('DOMContentLoaded', fn); }

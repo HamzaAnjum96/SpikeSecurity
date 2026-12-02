@@ -18,6 +18,8 @@ export default function (eleventyConfig) {
   // "/services.html" -> "/services"; "/index.html" or "/" -> "/"
   eleventyConfig.addFilter("canon", (url) => (url || "/").replace(/index\.html$/, "").replace(/\.html$/, ""));
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
+  // "https://forms.example.com/f/abc" -> "https://forms.example.com", for the content security policy
+  eleventyConfig.addFilter("origin", (u) => { try { return u ? new URL(u).origin : ""; } catch { return ""; } });
   eleventyConfig.addFilter("jsonld", graph);
   // Markdown copies of every page and llms-full.txt, for AI tools (lib/markdown.mjs)
   eleventyConfig.on("eleventy.after", ({ dir, results }) => {

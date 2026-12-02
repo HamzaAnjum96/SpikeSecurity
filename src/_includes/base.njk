@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{# Content security policy. GitHub Pages cannot send security headers, so the policy rides in the page.
+   Only this site's own files run or load, plus OpenStreetMap tiles for the street map and the form
+   service once formEndpoint is set in site.json. Adding a script, font or image from anywhere else
+   means adding its address here first. #}
+{% set formOrigin = site.formEndpoint | origin %}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'{{ (' ' + formOrigin) if formOrigin }}; form-action 'self' mailto:{{ (' ' + formOrigin) if formOrigin }}; frame-src 'none'; object-src 'none'; base-uri 'none'">
 {# "About Spike Security", not "About Spike Security | Spike Security"; the home page says what Spike does #}
 {% set fullTitle = ((title + " | Spike Security") if not ("Spike Security" in title) else title) if title else "Spike Security | Licensed security officers in Manchester" %}
 <title>{{ fullTitle }}</title>

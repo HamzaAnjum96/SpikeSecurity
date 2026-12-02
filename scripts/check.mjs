@@ -156,6 +156,23 @@ for (const p of pages.values()) {
     }
   }
 
+  // Every page built from the layout carries a content security policy, and anything it loads
+  // from another site must be allowed by it, or browsers will block it on the live site.
+  // (The brand guidelines page is hand-built and stands alone.)
+  const csp = p.meta("http-equiv", "Content-Security-Policy");
+  if (!csp && !p.redirect && at !== "/branding.html") err(at, "no content security policy");
+  if (csp) {
+    for (const n of p.all((n) => DomUtils.isTag(n))) {
+      const a = n.attribs;
+      const ref =
+        (["script", "img", "source", "iframe", "video", "audio"].includes(n.name) && a.src) ||
+        (n.name === "link" && /stylesheet|preload|icon|manifest|modulepreload/.test(a.rel || "") && a.href);
+      if (!ref || !/^https?:\/\//i.test(ref)) continue;
+      const origin = new URL(ref).origin;
+      if (origin !== new URL(ORIGIN).origin && !csp.includes(origin)) err(at, `loads ${ref}, which the content security policy blocks; add ${origin} to it in src/_includes/base.njk`);
+    }
+  }
+
   // Template leaks in visible text
   const textNodes = DomUtils.findAll(() => true, p.doc.children).flatMap((el) =>
     ["script", "style", "template"].includes(el.name) ? [] : el.children.filter((c) => c.type === "text").map((c) => c.data),
