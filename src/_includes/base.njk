@@ -44,6 +44,9 @@
 {# One connected graph per page: business, website, page, breadcrumbs, service, questions (lib/jsonld.mjs) #}
 {% if not noindex %}<script type="application/ld+json">{{ { url: site.url + canonPath, title: fullTitle, description: description, pageType: pageType, crumb: crumb, crumbParent: crumbParent, svcSlug: (svc.slug if svc else null), faqs: (contactFaqs if pageType == "ContactPage" else null), image: site.url + "/assets/og/" + ogSlug + ".png", modified: page.date.toISOString().slice(0, 10) } | jsonld | safe }}</script>{% endif %}
 <script src="/assets/js/site.js?v={{ build }}" defer></script>
+{# Chrome and Edge start loading a page once you rest on its link, so it opens at once. Not documents,
+   downloads or the brand page, which is heavy. Other browsers ignore this. #}
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.md"}},{"not":{"href_matches":"/*.txt"}},{"not":{"href_matches":"/*.xml"}},{"not":{"href_matches":"/resources/*"}},{"not":{"href_matches":"/branding*"}},{"not":{"selector_matches":"[download], [target=_blank], [rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="{{ bodyClass }}">
 {% include "symbols.njk" %}

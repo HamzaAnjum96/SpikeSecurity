@@ -86,7 +86,7 @@ bodyClass: page-home
       </div>
       <ul class="roles">
         {% for r in roles %}
-        <li><a href="/careers#apply" data-role="{{ r.code }}"><span class="role-t">{{ r.title }}</span><span class="role-m"><span>{{ r.place }}</span><span class="sep"> · </span><span>{{ r.pattern }}</span></span><span class="role-go">Apply{{ arrow() }}</span></a></li>
+        <li><a href="/careers?role={{ r.code }}#apply"><span class="role-t">{{ r.title }}</span><span class="role-m"><span>{{ r.place }}</span><span class="sep"> · </span><span>{{ r.pattern }}</span></span><span class="role-go">Apply{{ arrow() }}</span></a></li>
         {% endfor %}
       </ul>
     </div>

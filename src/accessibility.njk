@@ -1,0 +1,54 @@
+---
+title: Accessibility statement
+crumb: Accessibility
+description: "How we make spikesecurity.co.uk work for everyone: the standard we aim for (WCAG 2.2 AA), how we test it, what is not perfect yet, and how to tell us."
+permalink: /accessibility.html
+tested: 2 December 2026
+---
+{% from "macros.njk" import pagehead %}
+{{ pagehead("Anyone should be able to reach us.", "How this website works for people who use it in different ways, how we test it, what is not perfect yet, and how to tell us. Last tested " + tested + ".") }}
+<section class="sec sec--flush">
+  <div class="wrap prose">
+    <h2>What we aim for</h2>
+    <p>Everyone should be able to find our number, read about our services, ask for a quote and apply for a job, whatever device they use and however they use it. This statement covers <a href="/">www.spikesecurity.co.uk</a>. The site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+
+    <h2>What you can do on this site</h2>
+    <ul>
+      <li>Make the text twice the size, or zoom in up to 400%, without anything being cut off or needing to scroll sideways.</li>
+      <li>Use every page with a keyboard alone. An orange outline shows where you are, and “Skip to content” jumps past the menu.</li>
+      <li>Use a screen reader. Every page has one main heading and the rest in order, every form field has a label, and if something is missing, the form takes you to it and says what to fix.</li>
+      <li>Turn animation off. If your device is set to reduce motion, nothing on the site moves.</li>
+      <li>Tap with ease on a phone. Every button, and every link that stands on its own, is at least 44 pixels high.</li>
+      <li>Read numbers without mistakes. Phone numbers, company and licence numbers and references are set in a typeface where <span class="data">0</span> and <span class="data">O</span>, and <span class="data">1</span> and <span class="data">l</span>, look different.</li>
+      <li>Browse without cookies. Nothing loads from another company unless you choose to show a street map.</li>
+    </ul>
+
+    <h2>How we test it</h2>
+    <p>We tested every page on a desktop screen and a phone on {{ tested }}:</p>
+    <ul>
+      <li>with axe-core, an automated checker, against WCAG 2.2 AA and its good-practice rules. It found no problems, apart from the two examples on the brand guidelines page described below;</li>
+      <li>with an HTML validator, so assistive technology gets clean, standard code;</li>
+      <li>by stepping through the main pages with a keyboard alone, checking that every stop shows the outline and is never hidden behind the menu bar, and by checking every page at twice the text size and at 400% zoom.</li>
+    </ul>
+    <p>We have not yet tested the site with screen reader users. If you use one and something does not work, please tell us.</p>
+
+    <h2>What is not perfect yet</h2>
+    <ul>
+      <li>The street maps are pictures. What they show, our office address and the areas we cover, is also written out beside them, and the maps stay off until you ask for one.</li>
+      <li>Until an online form service is connected, the quote and job forms open your email app with your answers filled in. If that does not work for you, call or email us and we will take the details.</li>
+      <li>The <a href="/branding">brand guidelines</a> show two colour pairs that fail the contrast standard on purpose, as examples of what never to use. Each is labelled with its contrast ratio and hidden from screen readers.</li>
+      <li>The <a href="{{ site.profilePdf }}" type="application/pdf">company profile</a> is a PDF. It is tagged, so screen readers can follow it, and we can send the same information in another format.</li>
+    </ul>
+
+    <h2>Tell us</h2>
+    <p>If anything on this site is hard to use, or you need information in another format (large print, plain text, or read to you over the phone), tell us the page and what you were trying to do:</p>
+    <ul>
+      <li>call <a class="data nb" translate="no" href="{{ site.phoneHref }}">{{ site.phone }}</a>, answered 24 hours, every day</li>
+      <li>email <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+    </ul>
+    <p>We will reply, and either fix the problem or find another way to help.</p>
+
+    <h2>This statement</h2>
+    <p>Prepared on {{ tested }}, after testing every page. We test again and update this statement whenever the site changes in a way that could affect it.</p>
+  </div>
+</section>

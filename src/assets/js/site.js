@@ -230,13 +230,15 @@
     }
   }
 
-  /* /contact?service=door-supervisors and Apply links preselect the right option */
+  /* /contact?service=door-supervisors, /careers?role=ESO and Apply links preselect the right option */
   function prefill() {
     var params = new URLSearchParams(location.search);
     var slug = params.get('service');
     var sel = doc.getElementById('q-service');
     if (slug && sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.dataset.slug === slug) sel.value = o.value; });
     var role = doc.getElementById('a-role');
+    var code = params.get('role');
+    if (code && role) Array.prototype.forEach.call(role.options, function (o) { if (o.dataset.code === code) role.value = o.value; });
     if (role) doc.querySelectorAll('a[data-role]').forEach(function (a) {
       a.addEventListener('click', function () {
         Array.prototype.forEach.call(role.options, function (o) { if (o.dataset.code === a.dataset.role) role.value = o.value; });

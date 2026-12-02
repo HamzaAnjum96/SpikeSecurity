@@ -25,6 +25,12 @@ Everything here is built from the same data as the pages, so it never disagrees 
 - **robots.txt** welcomes search engines and AI crawlers by name. **sitemap.xml** lists every page with the date of its last change in git (the deploy fetches full history for this).
 - Also: `/site.webmanifest` (name and icons for a phone's home screen) and `/.well-known/security.txt` (who to tell about a security problem with the site; renew `Expires` before November 2027).
 
+## Accessibility and speed
+
+`/accessibility` is the accessibility statement: the standard (WCAG 2.2 AA), what works, how it was tested, what is not perfect yet and how to report a problem. It says it was last tested on the date in its front matter (`tested`): after a change that could affect it, test again (axe-core on every page at desktop and phone width, a keyboard walk through the main pages, 200% text and 320px width) and update that date.
+
+Pages carry speculation rules: Chrome and Edge start loading a page when someone rests on its link, so it opens at once. Documents, downloads and the brand page are excluded. Other browsers ignore the rules.
+
 ## Company profile
 
 `src/assets/docs/spike-security-company-profile.pdf` is a two-page A4 profile for procurement teams: services, standards and vetting, how every booking works, areas and company details. It is drawn from the same data as the site, and linked from the About and Contact pages. After changing facts, services or areas, run `npm run profile` (needs Playwright, like the link previews).
