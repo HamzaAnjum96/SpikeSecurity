@@ -10,9 +10,9 @@ crumbParent:
   name: Services
   url: /services
 eleventyComputed:
-  title: "{{ svc.title }}"
-  description: "{{ svc.description }}"
-  crumb: "{{ svc.name }}"
+  title: "{{ svc.title | safe }}"
+  description: "{{ svc.description | safe }}"
+  crumb: "{{ svc.name | safe }}"
 ---
 {% from "macros.njk" import pagehead, serviceRows, faqs, finale, arrow %}
 {% set quoteHref = "/contact?service=" + svc.slug + "#quote" %}
