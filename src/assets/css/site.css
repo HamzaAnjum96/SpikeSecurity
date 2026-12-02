@@ -715,6 +715,8 @@ html:not(.js) .js-only { display: none !important; }
   .foot-contact a { display: inline-flex; align-items: center; min-height: 44px; }
   .map-gate .btn, .btn--sm { min-height: 44px; }
   .faq summary { min-height: 64px; }
+  /* links inside sentences: a taller tap area without moving a line (inline padding doesn't change line height) */
+  .facts a, .facts-list dd a, .prose a { padding-block: 13px; margin-block: -13px; }
 }
 /* Phones: the menu already lists every page, so the footer keeps only what you act on */
 @media (max-width: 699px) { .foot-nav { display: none; } }
