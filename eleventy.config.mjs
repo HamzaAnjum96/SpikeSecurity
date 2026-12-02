@@ -18,6 +18,12 @@ export default function (eleventyConfig) {
   // "/services.html" -> "/services"; "/index.html" or "/" -> "/"
   eleventyConfig.addFilter("canon", (url) => (url || "/").replace(/index\.html$/, "").replace(/\.html$/, ""));
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
+  // "we need two days' notice" -> "they need two days' notice": site copy restated for llms.txt, which speaks about Spike
+  eleventyConfig.addFilter("theyVoice", (v) =>
+    String(v)
+      .replace(/\bWe(?=[\s’'])/g, "They").replace(/\bwe(?=[\s’'])/g, "they")
+      .replace(/\bOur\b/g, "Their").replace(/\bour\b/g, "their").replace(/\bus\b/g, "them"),
+  );
   // "https://forms.example.com/f/abc" -> "https://forms.example.com", for the content security policy
   eleventyConfig.addFilter("origin", (u) => { try { return u ? new URL(u).origin : ""; } catch { return ""; } });
   eleventyConfig.addFilter("jsonld", graph);

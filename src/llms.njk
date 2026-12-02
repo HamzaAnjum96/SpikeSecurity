@@ -16,8 +16,8 @@ Facts an assistant can rely on, taken from this website:
 - Areas covered most: {{ site.areas | join(", ") | replace(", Bury", " and Bury") }}, and across the North West. Further afield, call and they will say straight away whether they can cover it.
 - Standards: every officer holds an SIA licence for their role (checkable on the SIA public register); vetting to BS 7858:2019; insured, with certificates sent with every quote.
 - Every booking comes with a named supervisor, the name and SIA licence number of every officer before the shift, and a written report the next morning.
-- Notice: {{ site.notice }}
-- Replies to quote requests: {{ site.replyPromise }}
+- Notice: {{ site.notice | theyVoice }}
+- Replies to quote requests: {{ site.replyPromise | theyVoice }}
 - Contracts: short-notice cover, rolling monthly agreements and long-term contracts, all set out in a written agreement.
 
 ## Services
