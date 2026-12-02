@@ -82,6 +82,8 @@ a, button, input, select, textarea, label, summary { touch-action: manipulation;
 button, input, select, textarea { font: inherit; color: inherit; }
 p, li, dd { text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
+/* a headline of two or three short sentences breaks between them, never mid-phrase ("Six services. One / number to call.") */
+.sent { display: inline-block; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 /* Reflow safety at large text sizes (WCAG 1.4.4, 1.4.10): one-column grids may never grow past the
    viewport. Declared early so the multi-column layouts below still override it. */
@@ -578,7 +580,8 @@ html:not(.js) .js-only { display: none !important; }
 .roles a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s4); align-items: center; padding: var(--s5) 0; color: var(--bone); text-decoration: none; }
 .role-t { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 700; font-stretch: var(--semi); line-height: 1.2; }
 .role-m, .role-s { grid-column: 1; font-size: 0.9375rem; color: var(--ash); }
-.role-s { color: var(--bone); max-width: 72ch; text-wrap: pretty; }
+.role-s, .svc-desc { text-wrap: pretty; }
+.role-s { color: var(--bone); max-width: 72ch; }
 /* the facts under a role: one line on wide screens, one fact per line on phones, never split mid-fact */
 .role-m > span:not(.sep) { white-space: nowrap; }
 @media (max-width: 639px) {
