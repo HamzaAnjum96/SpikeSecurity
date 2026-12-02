@@ -289,8 +289,8 @@
     doc.querySelectorAll('[data-consent-open]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); openConsent(b); });
     });
-    // First visit: show the prompt, without taking focus away from the page
-    if (choice() === null) show();
+    // The site sets no cookies, so the prompt never appears on its own: only when someone asks for a
+    // street map or opens Cookie settings, which is the moment the question means something
   }
 
   var leaflet = null;
