@@ -26,6 +26,7 @@ Everything here is built from the same data as the pages, so it never disagrees 
 - **Structured data** (`lib/jsonld.mjs`): every page carries one schema.org graph: the business (company number, phone, hours, address, areas, services), the website, the page, its breadcrumbs, and on service pages the service and its questions and answers.
 - **Markdown copies** (`lib/markdown.mjs`, run after each build): every page is also at its own address with `.md` on the end, linked from its `<head>`, and `/llms-full.txt` holds them all in reading order. `/llms.txt` is the short guide for AI tools, with the facts they can rely on.
 - **robots.txt** welcomes search engines and AI crawlers by name. **sitemap.xml** lists every page with the date of its last change in git (the deploy fetches full history for this).
+- **Contact card**: `/spike-security.vcf` (from `src/vcard.11ty.js`) puts the phone number, emails, office and shield into a phone's contacts in one tap. It is built from `site.json`, so it changes when the facts do. Linked from Contact.
 - Also: `/site.webmanifest` (name and icons for a phone's home screen) and `/.well-known/security.txt` (who to tell about a security problem with the site; renew `Expires` before November 2027).
 
 ## Accessibility and speed
