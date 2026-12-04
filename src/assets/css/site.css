@@ -567,7 +567,8 @@ html:not(.js) .js-only { display: none !important; }
 .sectors > p { margin-top: var(--s5); color: var(--ash); max-width: 40ch; }
 .sectors--narrow { max-width: 560px; }
 .sitemap-grid { display: grid; gap: var(--s7); }
-@media (min-width: 800px) { .sitemap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); } }
+@media (min-width: 700px) { .sitemap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); } }
+@media (min-width: 1100px) { .sitemap-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ── Careers ──────────────────────────────────────────────── */
 .careers { display: grid; gap: var(--s7); align-items: start; }
@@ -630,6 +631,7 @@ html:not(.js) .js-only { display: none !important; }
 .form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 0; border-color: var(--orange); }
 .choices { display: flex !important; flex-wrap: wrap; gap: var(--s2) !important; }
 .choices > legend { width: 100%; margin-bottom: var(--s3); }
+.choices[hidden] { display: none !important; }
 .choice { position: relative; display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .choice span { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 10px 16px; border: 1px solid var(--line-strong); font-weight: 600; transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease); }
@@ -785,6 +787,112 @@ html:not(.js) .js-only { display: none !important; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
+/* ── Guides (Martyn’s Law) ────────────────────────────────── */
+.stamp { flex: 1 1 18rem; max-width: 40ch; font-size: 0.9375rem; line-height: 1.5; color: var(--ash); }
+
+/* The tier ruler: one scale of people at once, staff included. Each tier owns a stretch of it:
+   on a phone every row redraws the whole ruler and lights its own stretch; wider, the three sit end to end. */
+.tiers { display: grid; gap: var(--s5); margin-bottom: clamp(56px, 8vw, 104px); }
+.tiers-list { display: grid; gap: var(--s6); }
+.tier { --a: 0%; --b: 20%; --fill: transparent; --edge: var(--line-strong); display: grid; gap: var(--s1); align-content: start; }
+.tier--std { --a: 20%; --b: 80%; --fill: var(--bone); --edge: var(--bone); }
+.tier--enh { --a: 80%; --b: 100%; --fill: var(--orange); --edge: var(--orange); }
+.tier-rule { position: relative; height: 44px; margin: 0 10px var(--s3) 0; border-bottom: 1px solid var(--line); }
+.tier-rule::before { content: ''; position: absolute; bottom: -1px; left: var(--a); width: calc(var(--b) - var(--a)); height: 14px; background: var(--fill); border: 1px solid var(--edge); }
+.tier-tick { position: absolute; top: 0; left: var(--a); font-size: 0.875rem; line-height: 1.4; color: var(--ash); }
+.tier-tick::before { content: ''; position: absolute; left: 0; top: 100%; height: 12px; border-left: 1px solid var(--line-strong); }
+.tier--enh .tier-rule::after { content: ''; position: absolute; right: -1px; bottom: -1px; border: 8px solid transparent; border-left-color: var(--orange); border-right: 0; height: 0; transform: translateX(100%); }
+.tier-range { font-size: 0.9375rem; font-weight: 600; color: var(--ash); }
+.tier-name { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; font-stretch: var(--condensed); text-transform: uppercase; line-height: 0.95; letter-spacing: 0.005em; }
+.tier-text { color: var(--ash); max-width: 34ch; margin-top: var(--s2); }
+.tiers figcaption { font-size: 0.9375rem; color: var(--ash); max-width: 60ch; }
+@media (min-width: 900px) {
+  .tiers-list { grid-template-columns: 2fr 6fr 3fr; gap: 0; }
+  .tier { --a: 0%; --b: 100%; padding-right: var(--s6); }
+  .tier-rule { margin-right: calc(-1 * var(--s6)); }
+  .tier + .tier .tier-rule::before { left: 2px; width: calc(100% - 2px); }
+  .tier--enh .tier-rule { margin-right: 16px; }
+}
+
+/* premises and events, then the list of uses */
+.scope-two { row-gap: var(--s6); margin-bottom: clamp(56px, 8vw, 104px); }
+.scope-two .sub-title { margin-bottom: var(--s4); }
+.uses-wrap .sub-title { margin-bottom: var(--s5); }
+.uses { display: grid; border-top: 1px solid var(--line-strong); }
+.uses li { display: grid; gap: 2px; align-content: start; padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.uses b { font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+.uses span { color: var(--ash); font-size: 0.9375rem; line-height: 1.5; }
+.uses em { justify-self: start; margin-top: var(--s2); padding: 1px 8px; border: 1px solid var(--line-strong); font-style: normal; font-size: 0.8125rem; font-weight: 600; line-height: 1.6; color: var(--bone); }
+.uses-out { margin-top: var(--s5); color: var(--ash); max-width: 72ch; font-size: 0.9375rem; }
+@media (min-width: 700px) { .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); } }
+@media (min-width: 1100px) { .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The checker: the questions on the left, the likely answer on the right */
+.mlc { display: grid; gap: var(--s6); margin-top: clamp(56px, 8vw, 104px); padding: clamp(20px, 4vw, 48px); border: 1px solid var(--line-strong); background: var(--obsidian-2); scroll-margin-top: calc(var(--bar-h) + 16px); }
+.mlc-head .form-intro { margin-bottom: 0; }
+.mlc .form { gap: var(--s5); }
+.mlc .form > fieldset { border-top: 0; padding-top: 0; }
+.mlc .form select { background-color: var(--obsidian); }
+.mlc .choice span { background: var(--obsidian); }
+.mlc .choice input:checked + span { background: var(--bone); }
+.mlc-result { display: grid; gap: var(--s4); align-content: start; padding-top: var(--s5); border-top: 2px solid var(--line-strong); }
+.mlc-empty { color: var(--ash); max-width: 32ch; }
+.mlc-out { display: grid; gap: var(--s3); }
+.mlc-out[data-tone="std"] { --tone: var(--bone); }
+.mlc-out[data-tone="enh"] { --tone: var(--orange); }
+.mlc-tier { display: flex; align-items: center; gap: var(--s3); font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 800; font-stretch: var(--condensed); text-transform: uppercase; line-height: 0.92; letter-spacing: 0.005em; }
+.mlc-tier::before { content: ''; flex: none; width: 0.42em; height: 0.42em; border: 2px solid var(--tone, var(--ash)); background: var(--tone, transparent); }
+.mlc-out p:not(.mlc-tier) { max-width: 46ch; }
+.mlc-more, .mlc-note { color: var(--ash); }
+.mlc-fine { font-size: 0.875rem; color: var(--ash); max-width: 46ch; padding-top: var(--s3); border-top: 1px solid var(--line); }
+@media (min-width: 1000px) {
+  .mlc { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s6); align-items: start; }
+  .mlc-head { grid-column: 1 / -1; }
+  .mlc-form { grid-column: 1 / span 7; }
+  .mlc-result { grid-column: 8 / span 5; position: sticky; top: calc(var(--bar-h) + 24px); }
+}
+
+/* What each tier must do */
+.duties { width: 100%; border-collapse: collapse; border-top: 2px solid var(--bone); }
+.duties th, .duties td { text-align: left; vertical-align: top; padding: var(--s4) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--line); }
+.duties thead th { padding-top: var(--s3); padding-bottom: var(--s3); font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ash); }
+.duties tbody th { font-weight: 400; }
+.duties tbody th b { display: block; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); font-weight: 700; line-height: 1.35; }
+.duties tbody th span { display: block; margin-top: 2px; color: var(--ash); font-size: 0.9375rem; line-height: 1.5; max-width: 52ch; }
+.duties td, .duties thead th + th { width: 24%; }
+.duties td { font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+.is-yes::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: var(--s2); background: var(--orange); vertical-align: 0.05em; }
+.is-no { color: var(--ash); font-weight: 400 !important; }
+.duties-note { margin-top: var(--s6); max-width: 64ch; color: var(--ash); }
+@media (min-width: 800px) { .duties td, .duties thead th + th { width: 20%; } .duties th, .duties td { padding-right: var(--s5); } }
+
+/* When it starts: a ledger of dates */
+.when { border-top: 2px solid var(--bone); }
+.when li { display: grid; gap: var(--s1); padding: var(--s5) 0; border-bottom: 1px solid var(--line); }
+.when .when-d { font-size: 0.9375rem; color: var(--ash); line-height: 1.5; max-width: none; }
+.when h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 700; font-stretch: var(--semi); line-height: 1.2; }
+.when p { color: var(--ash); max-width: 52ch; }
+.when-d small { font-size: 0.9375rem; }
+/* the row for the day we last checked: a raised band that runs into the gutter, its date in the signal colour */
+.when-now { position: relative; isolation: isolate; }
+.when-now::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--s4)); background: var(--obsidian-2); }
+.when .when-now .when-d { color: var(--orange); }
+@media (min-width: 1000px) {
+  .when li { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s6); align-items: baseline; }
+  .when .when-d { grid-column: 1 / span 3; }
+  .when h3 { grid-column: 4 / span 4; }
+  .when p { grid-column: 8 / span 5; }
+  .when-now::before { inset: 0 calc(-1 * var(--s5)); }
+}
+
+/* Sources, on paper */
+.sources { border-top: 2px solid var(--obsidian); }
+.sources li { display: grid; gap: 2px; padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.sources a { justify-self: start; font-weight: 700; font-size: 1.125rem; line-height: 1.35; }
+.sources-by { font-size: 0.875rem; color: var(--stone); }
+.sources p { color: var(--stone); max-width: 52ch; margin-top: var(--s1); }
+@media (min-width: 1000px) { .record > .sources { grid-column: 7 / span 6; } }
+
 /* ── Print: a clean document for whoever files the quote. Black on white, the logo at the top, no buttons,
    menus or maps, questions opened (site.js), nothing split across a page break that shouldn't be. ── */
 @media print {
@@ -795,7 +903,7 @@ html:not(.js) .js-only { display: none !important; }
   body { font-size: 10.5pt; line-height: 1.5; }
   .bar { position: static; border: 0; padding-bottom: 8mm; background: #fff !important; }
   .bar .brand svg { height: 9mm; }
-  .nav, .bar-actions, .menu, .dock, .consent, .skip, .map, .cover-art, .btn, form, .form-actions, .foot-nav, .foot-cookies, .finale-lockup, .record-more, .faq-mark, .svc .arrow { display: none !important; }
+  .nav, .bar-actions, .menu, .dock, .consent, .skip, .map, .cover-art, .btn, form, .form-actions, .foot-nav, .foot-cookies, .finale-lockup, .record-more, .faq-mark, .svc .arrow, .mlc { display: none !important; }
   .sec, .page-head, .cover, .foot { padding-top: 6mm !important; padding-bottom: 6mm !important; border-color: #ccc !important; }
   .sec--paper, .sec--signal, .foot { background: #fff !important; color: #111 !important; }
   .display { font-size: 40pt !important; }
@@ -809,5 +917,7 @@ html:not(.js) .js-only { display: none !important; }
   .doc { border: 1px solid #888 !important; }
   .faq summary { min-height: 0 !important; padding: 2mm 0 !important; }
   /* phone numbers and the office stay as text; web links show where they go */
-  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #444; }
+  .prose a[href^="http"]::after, .sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; font-weight: 400; color: #444; }
+  .tier-rule::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .when-now { background: none !important; }
 }

@@ -1,0 +1,292 @@
+---
+title: "Martyn’s Law: a guide for venues and events"
+crumb: Martyn’s Law
+description: "Martyn’s Law in plain English: who the Terrorism (Protection of Premises) Act 2025 covers, what the standard and enhanced tiers must do, and when it starts."
+permalink: /martyns-law.html
+bodyClass: page-guide
+---
+{% from "macros.njk" import pagehead, faqs, finale, arrow %}
+{% set ml = martynsLaw %}
+{% set checked %}<time class="data" datetime="{{ ml.checked }}">{{ ml.checked | ukDate }}</time>{% endset %}
+{{ pagehead("Martyn’s Law, in plain English.", "The Terrorism (Protection of Premises) Act 2025 asks venues and events to be ready if a terrorist attack happens. Who it covers, what it asks and when it starts.", '<a class="btn btn--primary btn--lg" href="#scope">Check if it covers you</a><p class="stamp">Checked against the Act and the Home Office guidance on ' + checked + '.</p>') }}
+
+<section class="sec" aria-labelledby="name-title">
+  <div class="wrap split">
+    <div class="sec-head">
+      <h2 class="sec-title" id="name-title">Why it’s called Martyn’s Law.</h2>
+    </div>
+    <div class="split-body">
+      <p>Martyn Hett was one of the 22 people killed in the attack on Manchester Arena on 22 May 2017. The Act is commonly known as Martyn’s Law in recognition of him. His mother, Figen Murray OBE, led the campaign for it.</p>
+      <p>We’re a Manchester security company, and our officers work the city’s venues and events. This guide sets out what the law asks, plainly, with links to the government’s own guidance so you can check every line.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="scope" aria-labelledby="scope-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="scope-title">Who it covers.</h2>
+      <p class="sec-lede">It starts with one number: the most people, <strong>staff included</strong>, you can reasonably expect at the same time, from time to time.</p>
+    </div>
+
+    <figure class="tiers">
+      <ol class="tiers-list">
+        <li class="tier tier--out">
+          <div class="tier-rule" aria-hidden="true"><span class="tier-tick data">0</span></div>
+          <p class="tier-range">Fewer than <span class="data">200</span> people</p>
+          <h3 class="tier-name">Not covered</h3>
+          <p class="tier-text">The Act does not apply.</p>
+        </li>
+        <li class="tier tier--std">
+          <div class="tier-rule" aria-hidden="true"><span class="tier-tick data">200</span></div>
+          <p class="tier-range"><span class="data">200</span> to <span class="data">799</span> people</p>
+          <h3 class="tier-name">Standard tier</h3>
+          <p class="tier-text">Tell the SIA, and have procedures your staff know how to follow in an attack.</p>
+        </li>
+        <li class="tier tier--enh">
+          <div class="tier-rule" aria-hidden="true"><span class="tier-tick data">800</span></div>
+          <p class="tier-range"><span class="data">800</span> or more people</p>
+          <h3 class="tier-name">Enhanced tier</h3>
+          <p class="tier-text">All of that, plus protective measures, a compliance document for the SIA and, for organisations, a named senior individual. Events this size can qualify too.</p>
+        </li>
+      </ol>
+      <figcaption>Places of worship, childcare settings, schools and further education colleges stay in the standard tier at any size.</figcaption>
+    </figure>
+
+    <div class="duo scope-two">
+      <div>
+        <h3 class="sub-title">Premises</h3>
+        <p>A building, or a building and the land around it, that the public can get into, used wholly or mainly for one of the uses listed below, where <span class="nb">200 or more</span> people can be expected at once. Charging for entry, or letting in only ticket holders or members, still counts as open to the public.</p>
+      </div>
+      <div>
+        <h3 class="sub-title">Events</h3>
+        <p>An event qualifies when it is open to the public, checks people on entry (a ticket, pass, payment or membership) and can expect <span class="nb">800 or more</span> people at once. Events at enhanced tier venues are covered by the venue instead, and events at places of worship, schools, colleges and childcare settings do not qualify.</p>
+      </div>
+    </div>
+
+    <div class="uses-wrap">
+      <h3 class="sub-title">The uses on the list.</h3>
+      <ul class="uses">
+        {% for u in ml.uses %}<li><b>{{ u.name }}</b><span><span class="sr-only">: </span>{{ u.eg | ucfirst }}</span>{% if u.standard %}<em>Always standard tier</em>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="uses-out">Not covered at all: Parliament and the devolved parliaments and governments; open-access parks and other open-air spaces with no checks on entry; and transport premises already covered by other security law.</p>
+    </div>
+
+    <div class="mlc js-only" id="checker">
+      <div class="mlc-head">
+        <h3 class="sub-title">Check where you might fall.</h3>
+        <p class="form-intro">A few quick questions. Your answers stay on this page.</p>
+      </div>
+      <form class="form mlc-form" data-mlc novalidate>
+        <fieldset class="choices" data-step="kind">
+          <legend>What are you checking?</legend>
+          <label class="choice"><input type="radio" name="kind" value="premises"><span>A venue or building</span></label>
+          <label class="choice"><input type="radio" name="kind" value="event"><span>An event</span></label>
+        </fieldset>
+        <div class="field" data-step="use" hidden>
+          <label for="mlc-use">What is it mainly used for?</label>
+          <select id="mlc-use" name="use">
+            <option value="">Choose a use…</option>
+            {% for u in ml.uses %}<option value="{{ u.id }}"{% if u.standard %} data-standard{% endif %}{% if u.note %} data-note="{{ u.note }}"{% endif %}>{{ u.name }}: {{ u.eg }}</option>
+            {% endfor %}<option value="none">None of these</option>
+          </select>
+        </div>
+        <fieldset class="choices" data-step="people" hidden>
+          <legend>At its busiest, how many people could be there at once, staff included?</legend>
+          <label class="choice"><input type="radio" name="people" value="under"><span>Fewer than <b class="data">200</b></span></label>
+          <label class="choice"><input type="radio" name="people" value="std"><span><b class="data">200</b> to <b class="data">799</b></span></label>
+          <label class="choice"><input type="radio" name="people" value="enh"><span><b class="data">800</b> or more</span></label>
+        </fieldset>
+        <fieldset class="choices" data-step="public" hidden>
+          <legend>Can members of the public come?</legend>
+          <label class="choice"><input type="radio" name="public" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="public" value="no"><span>No, guests or staff only</span></label>
+        </fieldset>
+        <fieldset class="choices" data-step="checks" hidden>
+          <legend>Do you check people on entry, with a ticket, pass, payment or membership?</legend>
+          <label class="choice"><input type="radio" name="checks" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="checks" value="no"><span>No</span></label>
+        </fieldset>
+        <fieldset class="choices" data-step="crowd" hidden>
+          <legend>Could 800 or more people, staff included, be there at the same time?</legend>
+          <label class="choice"><input type="radio" name="crowd" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="crowd" value="no"><span>No</span></label>
+        </fieldset>
+        <fieldset class="choices" data-step="venue" hidden>
+          <legend>Where is it held?</legend>
+          <label class="choice"><input type="radio" name="venue" value="enh"><span>At an enhanced tier venue</span></label>
+          <label class="choice"><input type="radio" name="venue" value="special"><span>At a place of worship, school, college or nursery</span></label>
+          <label class="choice"><input type="radio" name="venue" value="other"><span>Somewhere else</span></label>
+        </fieldset>
+      </form>
+      <div class="mlc-result" data-mlc-result>
+        <p class="mlc-empty" data-mlc-empty>Answer the questions and your likely tier appears here.</p>
+        <div class="mlc-out" data-result="p-none" data-tone="out" hidden>
+          <p class="mlc-tier">Probably not covered</p>
+          <p>The Act covers premises used wholly or mainly for one of its listed uses. If none fits how yours is mainly used, it is probably outside the Act.</p>
+          <p class="mlc-more">Part of a building can still be covered, such as a shop inside a factory.</p>
+        </div>
+        <div class="mlc-out" data-result="p-under" data-tone="out" hidden>
+          <p class="mlc-tier">Probably not covered</p>
+          <p>Premises are covered when 200 or more people, staff included, can be expected at the same time, from time to time.</p>
+          <p class="mlc-more">Count your busiest days, not an average one. If you reach 200 at a sale or a big night, you are in the standard tier.</p>
+        </div>
+        <div class="mlc-out" data-result="p-std" data-tone="std" hidden>
+          <p class="mlc-tier">Standard tier</p>
+          <p>Likely in the standard tier. Once the law is in force, tell the SIA who is responsible, and have procedures for evacuation, invacuation, lockdown and communication that your staff know how to follow.</p>
+          <p class="mlc-more">The Act requires no building work, equipment or specific training for this.</p>
+        </div>
+        <div class="mlc-out" data-result="p-std-special" data-tone="std" hidden>
+          <p class="mlc-tier">Standard tier</p>
+          <p>Likely in the standard tier, whatever the size. Places of worship, childcare settings, schools and further education colleges always stay in the standard tier.</p>
+          <p class="mlc-more">Events held there are not qualifying events: the premises’ own duty covers them.</p>
+        </div>
+        <div class="mlc-out" data-result="p-enh" data-tone="enh" hidden>
+          <p class="mlc-tier">Enhanced tier</p>
+          <p>Likely in the enhanced tier. As well as the standard tier’s procedures, you will need protective measures where reasonably practicable, a named senior individual if you are an organisation, and a compliance document sent to the SIA.</p>
+          <p class="mlc-more">Measures cover monitoring, how people move in, out and around (including searches and screening), physical safety, and protecting information.</p>
+        </div>
+        <div class="mlc-out" data-result="e-public" data-tone="out" hidden>
+          <p class="mlc-tier">Not a qualifying event</p>
+          <p>Events have to be open to the public to qualify. A private wedding reception or a staff party is not, however many guests come.</p>
+          <p class="mlc-more">If the venue is covered in its own right, its own duty still applies.</p>
+        </div>
+        <div class="mlc-out" data-result="e-checks" data-tone="out" hidden>
+          <p class="mlc-tier">Not a qualifying event</p>
+          <p>A qualifying event checks people on entry: a ticket, pass, wristband, payment or membership. A dress code, search conditions or a suggested donation do not count.</p>
+          <p class="mlc-more">If the venue is covered in its own right, its own duty still applies.</p>
+        </div>
+        <div class="mlc-out" data-result="e-crowd" data-tone="out" hidden>
+          <p class="mlc-tier">Not a qualifying event</p>
+          <p>Events qualify only when 800 or more people, staff included, can be expected at the same time at some point.</p>
+          <p class="mlc-more">If the venue is covered in its own right, its own duty still applies.</p>
+        </div>
+        <div class="mlc-out" data-result="e-venue-enh" data-tone="enh" hidden>
+          <p class="mlc-tier">Covered by the venue</p>
+          <p>An event at enhanced tier premises is not a separate qualifying event: the venue’s own duty covers what happens there.</p>
+          <p class="mlc-more">Agree with the venue, in writing, who does what on the day.</p>
+        </div>
+        <div class="mlc-out" data-result="e-venue-special" data-tone="std" hidden>
+          <p class="mlc-tier">Not a qualifying event</p>
+          <p>Events at places of worship, childcare settings, schools and further education colleges are not qualifying events. The premises stay in the standard tier.</p>
+          <p class="mlc-more">The venue keeps the duty. A hire agreement can set out who does what.</p>
+        </div>
+        <div class="mlc-out" data-result="e-venue-other" data-tone="enh" hidden>
+          <p class="mlc-tier">Qualifying event</p>
+          <p>Likely a qualifying event, with the same duties as enhanced tier premises: procedures, protective measures where reasonably practicable, a named senior individual if you are an organisation, and a compliance document for the SIA.</p>
+          <p class="mlc-more">Once the law is in force, tell the SIA within 14 days of first publicising the date. At a standard tier venue, the event may move the venue into the enhanced tier instead.</p>
+        </div>
+        <p class="mlc-note" data-mlc-note hidden></p>
+        <p class="mlc-fine" data-mlc-fine hidden>A guide, not legal advice. Check your answer against the government’s scope factsheets for <a class="link" href="{{ ml.scopePremises }}" rel="noopener">premises</a> and <a class="link" href="{{ ml.scopeEvents }}" rel="noopener">events</a>.</p>
+        <p class="mlc-again" data-mlc-again hidden><button type="button" class="btn btn--ghost btn--sm" data-mlc-reset>Start again</button></p>
+        <p class="sr-only" aria-live="polite" data-mlc-say></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="asks-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="asks-title">What it asks.</h2>
+      <p class="sec-lede">The procedures and measures need only be what is reasonably practicable for your venue or event. For the standard tier, the Act requires no building work, equipment or specific training.</p>
+    </div>
+    <table class="duties">
+      <caption class="sr-only">What each tier must do</caption>
+      <thead>
+        <tr><th scope="col">What you must do</th><th scope="col">Standard tier</th><th scope="col">Enhanced tier and events</th></tr>
+      </thead>
+      <tbody>
+        {% for d in ml.duties %}
+        <tr>
+          <th scope="row"><b>{{ d.duty }}</b> <span>{{ d.detail }}</span></th>
+          <td class="{{ 'is-yes' if d.standard else 'is-no' }}">{{ "Yes" if d.standard else "No" }}</td>
+          <td class="{{ 'is-yes' if d.enhanced else 'is-no' }}">{{ "Yes" if d.enhanced else "No" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="duties-note">Procedures are what your staff do if an attack happens: get people out (evacuation), move them to a safer place inside (invacuation), lock the site down, and tell people what is happening. Measures go further: they make the venue or event less vulnerable to an attack in the first place.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="when-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="when-title">When it starts.</h2>
+      <p class="sec-lede">Not yet. The government has said there will be at least <span class="nb">24 months</span> to prepare, and regulations will set the start date.</p>
+    </div>
+    <ol class="when">
+      {% for t in ml.timeline %}
+      <li{% if t.now %} class="when-now"{% endif %}>
+        {% if t.date %}<p class="when-d"><time class="data" datetime="{{ t.date }}">{{ t.when }}</time>{% if t.note %} <small>{{ t.note }}</small>{% endif %}</p>{% else %}<p class="when-d">{{ t.when }}</p>{% endif %}
+        <h3>{{ t.what }}</h3>
+        <p>{{ t.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="sia-title">
+  <div class="wrap split">
+    <div class="sec-head">
+      <h2 class="sec-title" id="sia-title">The SIA will check.</h2>
+    </div>
+    <div class="split-body">
+      <p>The Security Industry Authority, which already licenses security officers, will regulate the Act. It says it will seek to support, advise and guide. Its inspectors can visit, usually with at least <span class="nb">72 hours’</span> notice in writing.</p>
+      <p>For serious or persistent failures, it can issue:</p>
+      <dl class="facts-list">
+        <div><dt>Compliance notices</dt><dd>Requiring you to put a specific failure right.</dd></div>
+        <div><dt>Penalties</dt><dd>Up to £10,000 for standard tier premises. For enhanced tier premises and qualifying events, up to £18 million or 5% of worldwide revenue, whichever is higher.</dd></div>
+        <div><dt>Daily penalties</dt><dd>If a notice is still not met: up to £500 a day for the standard tier, and up to £50,000 a day for the enhanced tier and events.</dd></div>
+        <div><dt>Restriction notices</dt><dd>For enhanced tier premises and qualifying events, where restrictions are needed to protect the public.</dd></div>
+      </dl>
+      <p>You are told before a notice is issued and can respond, and you can appeal to the Tribunal afterwards.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Doing it yourself, and where security officers help">
+  <div class="wrap duo">
+    <div>
+      <h2 class="duo-title" id="yourself-title">You can do most of it yourself.</h2>
+      <p>The government’s aim is that you can comply without buying specialist services, and its guidance is written to be followed without them. The standard tier is about simple, low-cost procedures and staff who know them.</p>
+      <p><a class="link" href="https://www.protectuk.police.uk/" rel="noopener">ProtectUK</a>, run by counter-terrorism police, has free guidance on protective security.</p>
+    </div>
+    <div>
+      <h2 class="duo-title" id="officers-title">Where licensed officers help.</h2>
+      <p>Enhanced tier venues and qualifying events must also put in place the measures that are reasonably practicable, such as searching and screening on entry, watching for suspicious behaviour and managing how crowds move. That is everyday work for <span class="nb">SIA-licensed</span> officers: we staff gates and searches, brief every officer on your evacuation, invacuation and lockdown procedures, and send a written report after every shift.</p>
+      <p>The duty stays with you. You can give tasks to a contractor like us, but not the legal responsibility, so ask any provider, us included, to show how their work fits your plan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="faq-title">
+  <div class="wrap faq-wrap">
+    <div class="sec-head">
+      <h2 class="sec-title" id="faq-title">Questions we get asked.</h2>
+    </div>
+    {{ faqs(ml.faqs) }}
+  </div>
+</section>
+
+<section class="sec sec--paper" aria-labelledby="sources-title">
+  <div class="wrap record">
+    <div>
+      <div class="sec-head">
+        <h2 class="sec-title" id="sources-title">Checked against the source.</h2>
+      </div>
+      <p class="record-lede">We read this guide against the Act and the Home Office guidance on {{ checked | safe }}. It is a plain summary, not legal advice: where it and the government’s guidance differ, the guidance is right.</p>
+      <p class="record-more">Spotted something out of date? Email <a class="link" href="mailto:{{ site.email }}?subject=Martyn%E2%80%99s%20Law%20guide">{{ site.email }}</a>.</p>
+    </div>
+    <ul class="sources">
+      {% for s in ml.sources %}<li><a class="link" href="{{ s.url }}" rel="noopener">{{ s.name }}</a><span class="sources-by"><span class="sr-only"> from </span>{{ s.by }}<span class="sr-only">.</span></span><p>{{ s.note }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ finale(site, "<b>Answered 24 hours, every day.</b> Planning an event, or reviewing a venue? Tell us the site, the dates and the crowd you expect, and we’ll reply with a plan and a price.") }}
+<script src="/assets/js/martyns-law.js?v={{ build }}" defer></script>

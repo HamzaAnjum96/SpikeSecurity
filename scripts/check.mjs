@@ -270,6 +270,12 @@ for (const p of pages.values()) {
     const types = (n) => [].concat(n["@type"] || []);
     const pageNode = nodes.find((n) => types(n).some((t) => /Page$/.test(t)) && n.url === expected);
     if (!pageNode) err(at, `structured data has no page node with url ${expected}`);
+    // a guide to the law says when it was last read against its sources; after six months, read it again
+    if (pageNode && pageNode.lastReviewed) {
+      const age = (Date.now() - Date.parse(pageNode.lastReviewed)) / 864e5;
+      if (Number.isNaN(age)) err(at, `lastReviewed is not a date: ${pageNode.lastReviewed}`);
+      else if (age > 183) warn(at, `last checked against its sources on ${pageNode.lastReviewed}: read it against them again and move "checked" in its data file`);
+    }
     if (!nodes.some((n) => types(n).some((t) => /Business|Organization/.test(t)))) err(at, "structured data names no business or organisation");
   }
 }

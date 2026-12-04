@@ -34,6 +34,10 @@ Everything here is built from the same data as the pages, so it never disagrees 
 
 Pages carry speculation rules: Chrome and Edge start loading a page when someone rests on its link, so it opens at once. Documents, downloads and the brand page are excluded. Other browsers ignore the rules.
 
+## Martyn's Law guide
+
+`/martyns-law` explains the Terrorism (Protection of Premises) Act 2025. Its facts (thresholds, duties, dates, questions, sources) live in `src/_data/martynsLaw.js`, which the page, its structured data and its tier checker (`src/assets/js/martyns-law.js`) all read. Each fact comes from the Act, the Home Office statutory guidance or the factsheets listed in `sources`. When the government sets a start date or updates its guidance, change the file, read the page against the sources again, and move `checked` to that day; the page shows that date, and the release check warns once it is six months old.
+
 ## Company profile
 
 `src/assets/docs/spike-security-company-profile.pdf` is a two-page A4 profile for procurement teams: services, standards and vetting, how every booking works, areas and company details. It is drawn from the same data as the site, and linked from the About and Contact pages. After changing facts, services or areas, run `npm run profile` (needs Playwright, like the link previews).

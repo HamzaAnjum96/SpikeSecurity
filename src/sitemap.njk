@@ -1,6 +1,6 @@
 ---
 title: Site map
-description: "Every page on spikesecurity.co.uk: our six security services in Manchester, how we work, careers, contact and legal pages."
+description: "Every page on spikesecurity.co.uk: our six security services in Manchester, how we work, our guide to Martyn’s Law, careers, contact and legal pages."
 permalink: /sitemap.html
 ---
 {% from "macros.njk" import pagehead, arrow %}
@@ -24,6 +24,12 @@ permalink: /sitemap.html
       <ul>
         <li><a href="/services">All services{{ arrow() }}</a></li>
         {% for s in services %}<li><a href="/{{ s.slug }}">{{ s.name }}{{ arrow() }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="sectors">
+      <h2 class="sub-title">Guides</h2>
+      <ul>
+        <li><a href="/martyns-law">Martyn’s Law, in plain English{{ arrow() }}</a></li>
       </ul>
     </div>
     <div class="sectors">

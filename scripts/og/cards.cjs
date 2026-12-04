@@ -26,6 +26,7 @@ const PAGES = [
   { slug: 'services', file: 'services.html', sub: 'Security services in Manchester and the North West' },
   ...services.map((s) => ({ slug: s.slug, file: s.slug + '.html', sub: s.name + ' in Manchester and the North West' })),
   { slug: 'how-we-work', file: 'how-we-work.html', sub: 'How we vet, brief and report' },
+  { slug: 'martyns-law', file: 'martyns-law.html', sub: 'Who it covers, what it asks and when it starts' },
   { slug: 'about', file: 'about.html', sub: 'About Spike Security' },
   { slug: 'careers', file: 'careers.html', sub: 'Security jobs, paid weekly' },
   { slug: 'contact', file: 'contact.html', sub: 'Get a quote, or call any time' },

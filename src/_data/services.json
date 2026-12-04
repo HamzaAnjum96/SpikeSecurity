@@ -49,6 +49,10 @@
       {
         "q": "Are your door supervisors first aid trained?",
         "a": "Yes. They have first aid training, and every treatment is written up for your accident book."
+      },
+      {
+        "q": "Do we need door staff for Martyn’s Law?",
+        "a": "No. The law does not require you to hire security. Venues where 200 or more people can be expected at once need simple procedures and staff who know them; at 800 or more, protective measures as well, where reasonably practicable. Door supervisors can carry out parts of that plan, but the duty stays with you. Our <a class=\"link\" href=\"/martyns-law\">plain guide to Martyn’s Law</a> explains it."
       }
     ]
   },
@@ -102,6 +106,10 @@
       {
         "q": "Who runs the team on the day?",
         "a": "A named supervisor, who is your single point of contact. Numbers, positions and timings are agreed with you before anyone is booked."
+      },
+      {
+        "q": "Does Martyn’s Law apply to our event?",
+        "a": "It may, once the law is in force. It covers events open to the public, with checks on entry such as tickets, where 800 or more people, staff included, can be expected at the same time. Our <a class=\"link\" href=\"/martyns-law\">plain guide to Martyn’s Law</a> explains who it covers, what it asks and when it starts."
       }
     ]
   },

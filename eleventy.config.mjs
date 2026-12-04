@@ -27,6 +27,10 @@ export default function (eleventyConfig) {
   // "https://forms.example.com/f/abc" -> "https://forms.example.com", for the content security policy
   eleventyConfig.addFilter("origin", (u) => { try { return u ? new URL(u).origin : ""; } catch { return ""; } });
   eleventyConfig.addFilter("jsonld", graph);
+  // "2026-12-04" to "4 December 2026", the way dates are written on the site
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  eleventyConfig.addFilter("ukDate", (iso) => { const [y, m, d] = String(iso).split("-").map(Number); return d ? `${d} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`; });
+  eleventyConfig.addFilter("ucfirst", (v) => { const t = String(v ?? ""); return t.charAt(0).toUpperCase() + t.slice(1); });
   // Markdown copies of every page and llms-full.txt, for AI tools (lib/markdown.mjs)
   eleventyConfig.on("eleventy.after", ({ dir, results }) => {
     const n = writeMarkdown(dir.output, results, site);
