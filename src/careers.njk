@@ -5,7 +5,7 @@ description: Door supervisor and event security jobs in Manchester and the North
 permalink: /careers.html
 section: Careers
 ---
-{% from "macros.njk" import pagehead, finale, arrow %}
+{% from "macros.njk" import pagehead, finale, arrow, phone %}
 {% set send = "Send" if site.formEndpoint else "Open in my email app" %}
 {{ pagehead("Good officers get steady shifts.", "Door supervisors and event security officers with an SIA licence: apply from your phone in a few minutes. No&nbsp;CV needed.", '<a class="btn btn--primary btn--lg" href="#apply">Apply</a><a class="btn btn--ghost btn--lg" href="#roles">See open roles</a>') }}
 
@@ -59,7 +59,7 @@ section: Careers
       <p class="sec-lede">{% if site.formEndpoint %}We’ll call you within 2 working days.{% else %}This opens your email app with your answers filled in, ready to send to {{ site.careersEmail }}. Attach a CV if you have one.{% endif %}</p>
     </div>
     <div class="form-split">
-    <form class="form" data-form data-to="{{ site.careersEmail }}" data-subject="Job application" data-endpoint="{{ site.formEndpoint }}" action="mailto:{{ site.careersEmail }}?subject=Job%20application" method="post" enctype="text/plain" novalidate>
+    <form class="form" data-form data-to="{{ site.careersEmail }}" data-subject="Job application" data-endpoint="{{ site.formEndpoint }}" {% if site.formEndpoint %}action="{{ site.formEndpoint }}" method="post"{% else %}method="dialog"{% endif %} novalidate>
       <fieldset>
         <legend>The role</legend>
         <div class="field">
@@ -122,6 +122,7 @@ section: Careers
       </fieldset>
       <div class="form-actions">
         <button class="btn btn--primary btn--lg" type="submit">{{ send }}</button>
+        {% if not site.formEndpoint %}<noscript><p class="form-note">This form needs JavaScript to open your email app. You can email the same details to <a class="link" href="mailto:{{ site.careersEmail }}?subject=Job%20application">{{ site.careersEmail }}</a>, or call {{ phone(site) }}.</p></noscript>{% endif %}
       </div>
       {% set formTo = site.careersEmail %}{% set formSubject = "Job application" %}{% include "form-status.njk" %}
     </form>

@@ -8,7 +8,7 @@
    service once formEndpoint is set in site.json. Adding a script, font or image from anywhere else
    means adding its address here first. #}
 {% set formOrigin = site.formEndpoint | origin %}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'{{ (' ' + formOrigin) if formOrigin }}; form-action 'self' mailto:{{ (' ' + formOrigin) if formOrigin }}; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'{{ (' ' + formOrigin) if formOrigin }}; form-action 'self'{{ (' ' + formOrigin) if formOrigin }}; frame-src 'none'; object-src 'none'; base-uri 'none'">
 {# "About Spike Security", not "About Spike Security | Spike Security"; the home page says what Spike does #}
 {% set fullTitle = ((title + " | Spike Security") if not ("Spike Security" in title) else title) if title else "Spike Security | Licensed security officers in Manchester" %}
 <title>{{ fullTitle }}</title>
@@ -47,6 +47,7 @@
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={{ build }}">
+{% if not site.formEndpoint %}<noscript><style>[data-form] [type="submit"] { display: none; }</style></noscript>{% endif %}
 {# One connected graph per page: business, website, page, breadcrumbs, service, questions (lib/jsonld.mjs) #}
 {% if not noindex %}<script type="application/ld+json">{{ { url: site.url + canonPath, title: fullTitle, description: description, pageType: pageType, crumb: crumb, crumbParent: crumbParent, svcSlug: (svc.slug if svc else null), faqs: (contactFaqs if pageType == "ContactPage" else null), image: site.url + "/assets/og/" + ogSlug + ".png", modified: page.date.toISOString().slice(0, 10) } | jsonld | safe }}</script>{% endif %}
 <script src="/assets/js/site.js?v={{ build }}" defer></script>

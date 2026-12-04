@@ -50,7 +50,9 @@ It rewrites the cards, `src/_data/og.json` (alt text and a version that changes 
 
 ## Forms
 
-The quote and application forms open the visitor's email app with the message filled in. To receive them without the email app, set `formEndpoint` in `src/_data/site.json` to a form service URL that accepts a POST; the forms then send directly and show sent or failed states.
+The quote and application forms open the visitor's email app with the message filled in. The forms themselves submit nowhere (`method="dialog"`): a `mailto:` form address makes Chrome treat the form as insecure, which can turn off autofill and costs the page its best-practices score. With JavaScript off, the send button is hidden and a note gives the email address instead.
+
+To receive them without the email app, set `formEndpoint` in `src/_data/site.json` to a form service URL that accepts a POST. The forms then post to it (with or without JavaScript), show sent or failed states, and the service's address is added to the content security policy.
 
 ## Security
 
