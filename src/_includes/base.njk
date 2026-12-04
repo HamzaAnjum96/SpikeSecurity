@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v={{ build }}">
 {% if not site.formEndpoint %}<noscript><style>[data-form] [type="submit"] { display: none; }</style></noscript>{% endif %}
 {# One connected graph per page: business, website, page, breadcrumbs, service, questions (lib/jsonld.mjs) #}
-{% if not noindex %}<script type="application/ld+json">{{ { url: site.url + canonPath, title: fullTitle, description: description, pageType: pageType, crumb: crumb, crumbParent: crumbParent, svcSlug: (svc.slug if svc else null), faqs: (pageFaqs or (contactFaqs if pageType == "ContactPage" else null)), guide: guide, image: site.url + "/assets/og/" + ogSlug + ".png", modified: page.date.toISOString().slice(0, 10) } | jsonld | safe }}</script>{% endif %}
+{% if not noindex %}<script type="application/ld+json">{{ { url: site.url + canonPath, title: fullTitle, description: description, pageType: pageType, crumb: crumb, crumbParent: crumbParent, svcSlug: (svc.slug if svc else null), faqs: (pageFaqs or (contactFaqs if pageType == "ContactPage" else null)), guide: guide, glossary: glossary, image: site.url + "/assets/og/" + ogSlug + ".png", modified: page.date.toISOString().slice(0, 10) } | jsonld | safe }}</script>{% endif %}
 <script src="/assets/js/site.js?v={{ build }}" defer></script>
 {# Chrome and Edge start loading a page once you rest on its link, so it opens at once. Not documents,
    downloads or the brand page, which is heavy. Other browsers ignore this. #}

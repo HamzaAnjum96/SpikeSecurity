@@ -106,6 +106,7 @@ html:not(.js) .js-only { display: none !important; }
   font-family: var(--mono); font-stretch: normal; letter-spacing: 0; font-variant-numeric: normal; font-feature-settings: normal;
 }
 .data { font-weight: 400; font-size: 0.9em; }
+time.data { white-space: nowrap; }
 .muted { color: var(--ash); }
 
 .label {
@@ -893,6 +894,54 @@ html:not(.js) .js-only { display: none !important; }
 .sources p { color: var(--stone); max-width: 52ch; margin-top: var(--s1); }
 @media (min-width: 1000px) { .record > .sources { grid-column: 7 / span 6; } }
 
+/* ── Glossary (security terms) ───────────────────────────── */
+/* Find a term, then five groups of terms. Each term is a dt (and its other names, "Also"), a dd with the
+   definition and where it was checked. A term linked to directly (#keyholding) wears the timeline's "now" band. */
+.gl-find { display: grid; gap: var(--s2); flex: 1 1 22rem; max-width: 30rem; }
+.gl-find label { font-weight: 600; font-size: 1rem; line-height: 1.4; color: var(--bone); }
+.gl-count { font-size: 0.875rem; line-height: 1.4; color: var(--ash); }
+.gl-hits { font-size: 1rem; line-height: 1.6; }
+.gl-top { padding-bottom: clamp(48px, 6vw, 80px); }
+.gl-nav ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.gl-nav li { min-width: 0; border-bottom: 1px solid var(--line); }
+.gl-nav a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3);
+  height: 100%; min-height: 56px; padding: var(--s4) var(--s3) var(--s4) 0;
+  color: var(--bone); text-decoration: none; font-weight: 600; line-height: 1.3;
+  transition: color var(--fast) var(--ease);
+}
+/* the rules between groups count only the groups a search leaves showing */
+.gl-nav li:nth-child(even of :not([hidden])) a { padding-left: var(--s4); border-left: 1px solid var(--line); }
+.gl-nav a:hover { color: var(--orange); }
+.gl-nav .data { color: var(--ash); }
+.gl-none { padding-top: var(--s6); font-size: clamp(1.0625rem, 1.35vw, 1.25rem); line-height: 1.5; }
+.gl-group { padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+.gl-head .sec-title { max-width: 12ch; }
+.gl-list { border-top: 1px solid var(--line-strong); }
+.gl-term { position: relative; isolation: isolate; display: grid; gap: var(--s1); padding: var(--s5) 0 var(--s6); border-bottom: 1px solid var(--line); }
+.gl-name { font-size: clamp(1.3125rem, 1.8vw, 1.625rem); font-weight: 700; font-stretch: var(--semi); line-height: 1.2; letter-spacing: -0.005em; }
+.gl-also { font-size: 0.9375rem; line-height: 1.45; }
+.gl-also-k { color: var(--ash); }
+.gl-term dd { display: grid; gap: var(--s3); margin: var(--s3) 0 0; max-width: 62ch; }
+.gl-term dd p { font-size: clamp(1rem, 1.15vw, 1.0625rem); line-height: 1.65; }
+.gl-term dd .gl-src { font-size: 0.875rem; line-height: 1.55; color: var(--ash); }
+.gl-by { white-space: nowrap; }
+.gl-term:target::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--s4)); background: var(--obsidian-2); }
+.gl-term:target .gl-name::before { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.45em; vertical-align: 0.14em; background: var(--orange); }
+@media (min-width: 1000px) {
+  .gl-nav ol { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .gl-nav li { border-bottom: 0; }
+  .gl-nav li:not([hidden]) ~ li a { padding-left: var(--s4); border-left: 1px solid var(--line); }
+  .gl-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s6); align-items: start; }
+  .gl-head { display: block; grid-column: 1 / span 4; position: sticky; top: calc(var(--bar-h) + var(--s6)); margin-bottom: 0; }
+  .gl-head .sec-title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+  .gl-head .sec-lede { margin-top: var(--s5); padding-bottom: 0; }
+  .page-glossary .page-actions { align-items: start; }
+  .page-glossary .page-actions .stamp { margin-top: calc(1.4rem + var(--s2)); }
+  .gl-list { grid-column: 6 / span 7; }
+  .gl-term:target::before { inset: 0 calc(-1 * var(--s5)); }
+}
+
 /* ── Print: a clean document for whoever files the quote. Black on white, the logo at the top, no buttons,
    menus or maps, questions opened (site.js), nothing split across a page break that shouldn't be. ── */
 @media print {
@@ -903,7 +952,7 @@ html:not(.js) .js-only { display: none !important; }
   body { font-size: 10.5pt; line-height: 1.5; }
   .bar { position: static; border: 0; padding-bottom: 8mm; background: #fff !important; }
   .bar .brand svg { height: 9mm; }
-  .nav, .bar-actions, .menu, .dock, .consent, .skip, .map, .cover-art, .btn, form, .form-actions, .foot-nav, .foot-cookies, .finale-lockup, .record-more, .faq-mark, .svc .arrow, .mlc { display: none !important; }
+  .nav, .bar-actions, .menu, .dock, .consent, .skip, .map, .cover-art, .btn, form, .form-actions, .foot-nav, .foot-cookies, .finale-lockup, .record-more, .faq-mark, .svc .arrow, .mlc, .gl-nav, .gl-none { display: none !important; }
   .sec, .page-head, .cover, .foot { padding-top: 6mm !important; padding-bottom: 6mm !important; border-color: #ccc !important; }
   .sec--paper, .sec--signal, .foot { background: #fff !important; color: #111 !important; }
   .display { font-size: 40pt !important; }
@@ -920,4 +969,7 @@ html:not(.js) .js-only { display: none !important; }
   .prose a[href^="http"]::after, .sources a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; font-weight: 400; color: #444; }
   .tier-rule::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .when-now { background: none !important; }
+  .gl-head { position: static !important; }
+  .gl-term { break-inside: avoid; }
+  .gl-term:target::before { display: none; }
 }

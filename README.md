@@ -39,6 +39,10 @@ Pages carry speculation rules: Chrome and Edge start loading a page when someone
 
 `/martyns-law` explains the Terrorism (Protection of Premises) Act 2025. Its facts (thresholds, duties, dates, questions, sources) live in `src/_data/martynsLaw.js`, which the page, its structured data and its tier checker (`src/assets/js/martyns-law.js`) all read. Each fact comes from the Act, the Home Office statutory guidance or the factsheets listed in `sources`. When the government sets a start date or updates its guidance, change the file, read the page against the sources again, and move `checked` to that day; the page shows that date, and the release check warns once it is six months old.
 
+## Security terms glossary
+
+`/security-terms` defines 36 terms a buyer meets (SIA licences, BS 7858 vetting, keyholding, the Approved Contractor Scheme, Martyn's Law, invacuation and more) in five groups. The terms live in `src/_data/securityTerms.js`, which the page, its structured data (a `DefinedTermSet`, each term with its own `#id`) and the Markdown copy all read. Each term lists the sources it was checked against, which must be official ones (the SIA and GOV.UK, legislation.gov.uk, BSI, the police). When a source changes, edit the term, read it against the source again and move `checked`; the release check warns once that date is six months old. `src/assets/js/security-terms.js` adds a find box that filters the list as you type and keeps the search in the address (`?q=`); without JavaScript the box is hidden and every term shows. Any page can link straight to a term, such as `/security-terms#keyholding`.
+
 ## Company profile
 
 `src/assets/docs/spike-security-company-profile.pdf` is a two-page A4 profile for procurement teams: services, standards and vetting, how every booking works, areas and company details. It is drawn from the same data as the site, and linked from the About and Contact pages. After changing facts, services or areas, run `npm run profile` (needs Playwright, like the link previews).

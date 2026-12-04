@@ -1,0 +1,73 @@
+---
+title: "Security terms explained: a UK glossary"
+crumb: Security terms
+description: "Plain-English definitions of the security terms you meet when buying security in the UK: SIA licences, BS 7858 vetting, keyholding, ACS and Martyn’s Law."
+permalink: /security-terms.html
+bodyClass: page-glossary
+---
+{% from "macros.njk" import pagehead, finale, arrow %}
+{% set gl = securityTerms %}
+{% set checked %}<time class="data" datetime="{{ gl.checked }}">{{ gl.checked | ukDate }}</time>{% endset %}
+{% set actions %}
+<form class="form gl-find js-only" role="search" data-gl-find>
+  <label for="gl-q">Find a term</label>
+  <input id="gl-q" name="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="For example, keyholding" aria-describedby="gl-count">
+  <p class="gl-count" id="gl-count" data-gl-count aria-live="polite">{{ gl.count }} terms.</p>
+  <p class="gl-hits" data-gl-hits hidden></p>
+</form>
+<p class="stamp">Each one checked against the SIA, GOV.UK, the law or the police on {{ checked | safe }}, with a link to its source.</p>
+{% endset %}
+{{ pagehead("Security terms, explained.", "The words you meet when you buy security in the UK, from SIA licences to invacuation, in plain English.", actions) }}
+
+<div class="wrap gl-top">
+  <nav class="gl-nav" aria-label="Groups of terms">
+    <ol>
+      {% for g in gl.groups %}<li><a href="#{{ g.id }}"><span>{{ g.nav }}</span> <span class="data" data-gl-n="{{ g.id }}">{{ g.terms.length }}</span><span class="sr-only"> terms</span></a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  <p class="gl-none" data-gl-none hidden>No terms match <q data-gl-q></q>. Try a shorter word, or <a class="link" href="/contact">ask us</a>.</p>
+</div>
+
+{% for g in gl.groups %}
+<section class="sec gl-group" id="{{ g.id }}" aria-labelledby="{{ g.id }}-title" data-gl-group>
+  <div class="wrap gl-grid">
+    <div class="sec-head gl-head">
+      <h2 class="sec-title" id="{{ g.id }}-title">{{ g.title }}</h2>
+      <p class="sec-lede">{{ g.lede }}</p>
+    </div>
+    <dl class="gl-list">
+      {% for t in g.terms %}
+      <div class="gl-term" id="{{ t.id }}" data-gl-term{% if t.keys %} data-keys="{{ t.keys | join(' ') }}"{% endif %}>
+        <dt class="gl-name">{{ t.name }}</dt>
+        {% for a in t.also %}<dt class="gl-also"><span class="gl-also-k">Also</span> {{ a }}</dt>{% endfor %}
+        <dd>
+          {{ t.html | safe }}
+          {% if t.link %}<p><a class="link" href="{{ site[t.link.site] if t.link.site else t.link.url }}" rel="noopener">{{ t.link.text }}{{ arrow() }}</a></p>{% endif %}
+          {% if t.src %}<p class="gl-src"><span class="gl-src-k">{{ "Sources" if t.src.length > 1 else "Source" }}:</span> {% for x in t.src %}<a class="link" href="{{ x.url }}" rel="noopener">{{ x.name }}</a> <span class="gl-by">({{ x.by }})</span>{{ "; " if not loop.last }}{% endfor %}</p>{% endif %}
+        </dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+{% endfor %}
+
+<section class="sec sec--paper" aria-labelledby="sources-title">
+  <div class="wrap record">
+    <div>
+      <div class="sec-head">
+        <h2 class="sec-title" id="sources-title">Checked against the source.</h2>
+      </div>
+      <p class="record-lede">We read every definition against these on {{ checked | safe }}. They are plain summaries, not legal advice: where one differs from its source, the source is right.</p>
+      <p class="record-more">Spotted something out of date, or a term we should add? Email <a class="link" href="mailto:{{ site.email }}?subject=Security%20terms">{{ site.email }}</a>.</p>
+    </div>
+    <ul class="sources">
+      {% for s in gl.sources %}<li><a class="link" href="{{ s.url }}" rel="noopener">{{ s.name }}</a><span class="sources-by"><span class="sr-only"> from </span>{{ s.by }}<span class="sr-only">.</span></span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ finale(site, "<b>Answered 24 hours, every day.</b> Not sure which licence or service your site needs? Tell us about it and we’ll tell you, plainly, with a price.") }}
+<script src="/assets/js/security-terms.js?v={{ build }}" defer></script>
